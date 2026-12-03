@@ -135,18 +135,19 @@ What makes it cheap:
 
 ## Configuration
 
-Both hooks are on by default. Claude Code prompts for these when you enable the
-plugin, and `/plugin` can change them later — no file editing, and skipping the
+Every hook is on by default. Claude Code prompts for these when you enable the
+plugin, and `/plugin` can change them later. No file editing, and skipping the
 prompts leaves everything on.
 
 | Option | What turning it off does |
 |---|---|
+| **Inject the orchestration reflex at session start** | Session start stops adding the orchestration note to context. The `agent-orchestration` skill still loads when a task matches it. |
 | **Offer a starter in existing repos** | Session start stops suggesting a starter for unconfigured repos. |
 | **Surface specialist agents at turn end** | Turn end stops scanning the diff for risk patterns. |
 
-The hooks read these as `CLAUDE_PLUGIN_OPTION_SUGGEST_ON_EXISTING_REPOS` and
-`CLAUDE_PLUGIN_OPTION_TURN_END_ORCHESTRATOR`. Unset means enabled, so the default
-path costs you nothing.
+The hooks read these as `CLAUDE_PLUGIN_OPTION_SESSION_REFLEX`,
+`CLAUDE_PLUGIN_OPTION_SUGGEST_ON_EXISTING_REPOS` and
+`CLAUDE_PLUGIN_OPTION_TURN_END_ORCHESTRATOR`. Unset means enabled.
 
 ## Starters
 **Languages:** python · cpp · c · rust · go · bash-tooling · python-cli · python-data
