@@ -84,12 +84,25 @@ test_opt_out_leaves_no_debounce_state() {
   rm -rf "$r"
 }
 
+test_reflex_on_by_default() {
+  local out; out="$(bash "$DIR/hooks/session-reflex.sh")"
+  assert_contains "$out" "Agent orchestration is active" "unset session_reflex -> injects the reflex"
+}
+
+test_reflex_opt_out() {
+  local v out
+  for v in false 0 off; do
+    out="$(CLAUDE_PLUGIN_OPTION_SESSION_REFLEX="$v" bash "$DIR/hooks/session-reflex.sh")"
+    assert_eq "" "$out" "session_reflex=$v -> no output"
+  done
+}
+
 test_userconfig_declared_in_manifest() {
   local keys
   keys="$(python3 -c "
 import json; d=json.load(open('$DIR/.claude-plugin/plugin.json'))
 print(' '.join(sorted(d.get('userConfig', {}))))")"
-  assert_eq "suggest_on_existing_repos turn_end_orchestrator" "$keys" "userConfig keys declared"
+  assert_eq "session_reflex suggest_on_existing_repos turn_end_orchestrator" "$keys" "userConfig keys declared"
   local types
   types="$(python3 -c "
 import json; d=json.load(open('$DIR/.claude-plugin/plugin.json'))

@@ -27,6 +27,11 @@
       "type": "boolean",
       "title": "Surface specialist agents at turn end",
       "description": "After each turn, scan the working-tree diff for risk patterns tied to your stack and surface matching specialist agents. Deterministic, no model call. Leave unset for on."
+    },
+    "session_reflex": {
+      "type": "boolean",
+      "title": "Inject the orchestration reflex at session start",
+      "description": "On session start, add a short note that tells Claude to consider the specialist agents at each task. Costs a few dozen tokens per session. Leave unset for on."
     }
   }
 }
